@@ -1,0 +1,1313 @@
+\documentclass[11pt,letterpaper]{amsart}
+\pdfoutput=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,amsmath,amssymb,xcolor}
+\usepackage[margin=1in,headheight=15pt,headsep=18pt]{geometry}
+\definecolor{teal}{HTML}{006B63}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+  pdftitle={Coefficient asymptotics for Chenevier's weight and related Jacobi-type weights}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{thmx}{Theorem}
+\renewcommand{\thethmx}{\Alph{thmx}}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\E}{\mathrm E}
+\newcommand{\DLMF}[2]{\href{https://dlmf.nist.gov/#1}{#2}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Zp}{\mathbb Z_{\ge0}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\wh}{\widehat W}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dec}[1]{[#1]_2}
+\newcommand{\cB}{\mathcal B}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{1.1pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+
+\title[Chenevier's weight and related Jacobi-type weights]{Coefficient asymptotics for Chenevier's weight\\
+and related Jacobi-type weights}
+\author{David Figueiras-Garcia}
+\email{d.figueiras.garcia@gmail.com}
+\date{30 December 2026}
+\subjclass[2020]{Primary 42C05; Secondary 33C45, 41A60, 47B36}
+\keywords{Orthogonal polynomials, Verblunsky coefficients, recurrence
+coefficients, Jacobi matrices, Toda flow, asymptotic expansions}
+\begin{abstract}
+For the weight $((\arcsin x)/x)^q$ on $(-1,1)$, which for $q=1$ arises in
+work of Chenevier, let $Q_n$ be the monic orthogonal polynomials and
+$d_n(q)=1-2Q_{n+1}(1)/Q_n(1)$. We prove that
+$d_n(q)=-1/(2n+1)+q\,n^{-2}(\pi^{-2}\log n+C_{\rm lin})+O(n^{-3}\log^2 n)$
+uniformly for bounded real $q$, with an explicit constant $C_{\rm lin}$. At
+$q=1$ the $d_n$ are Verblunsky coefficients studied by Xu, and this is the
+asymptotic formula that he conjectured, with the constant from his first
+variation at $q=0$. The proof follows the measure in $q$. It rests on a bound
+for simultaneous index differences of the matrix that represents
+multiplication by $\log((\arcsin x)/x)$ in the orthonormal polynomials. We
+prove this bound in general: for every Jacobi weight with exponents at least
+$-1/2$ multiplied by a positive factor that is an analytic function of the
+angle $\theta=\arccos x$ on $[0,\pi]$, and for multiplication by the
+logarithm of that factor. For all such weights it follows that the
+recurrence coefficients differ from those of the Jacobi weight by
+$O(n^{-3}\log n)$. This order is attained by the off-diagonal coefficients
+of the weights $(1-x)((\arcsin x)/x)^q$ with $q\ne0$.
+\end{abstract}
+\maketitle
+
+\section{Introduction and results}
+The even weight $(\arcsin x)/x$ on $(-1,1)$ arises in Chenevier's automorphic
+generalization of the Hermite--Minkowski theorem~\cite{Ch}. Xu~\cite{Xu}
+studied the associated orthogonal polynomials and showed, among other
+results, that the Verblunsky coefficients $\alpha_n$ of a circle measure
+attached to this weight are all negative. He also computed the first
+variation of these coefficients along the family $((\arcsin x)/x)^q$ at the
+Legendre point $q=0$, and conjectured the corresponding asymptotic formula
+at $q=1$ \cite[Conj.~4.6]{Xu}. This paper proves that formula, uniformly in
+bounded $q$, and shows that its constant is the one from the first variation.
+The estimates behind the proof hold for a class of Jacobi-type weights, and
+they give a bound for the recurrence coefficients of all weights in the
+class.
+
+For real $q$ let $Q_n(x;q)$ be the monic orthogonal polynomials for
+$((\arcsin x)/x)^q\,\dd x$ on $(-1,1)$. All zeros of $Q_n$ lie in $(-1,1)$,
+so $Q_n(1;q)>0$. For $n\ge1$ put
+\[
+ r_n(q)=\frac{Q_{n+1}(1;q)}{Q_n(1;q)},\qquad d_n(q)=1-2r_n(q).
+\]
+If $\ell_n=1/Q_n(1;1)$ is the leading coefficient of the polynomial
+normalized to the value one at $1$, then $r_n(1)=\ell_n/\ell_{n+1}$, and by
+\cite[Eq.~(28)]{Xu} the number $d_n(1)$ is the coefficient $\alpha_{n-1}$ of
+that paper. At $q=0$ the polynomials are the monic Legendre polynomials and
+$d_n(0)=-1/(2n+1)$. Let
+\[
+ J_*(x)=\frac{x}{\sqrt{1-x^2}\,\arcsin x}+\frac{1}{(\arcsin x)^2}
+        -\frac1{x^2}-1-\frac{2}{\pi\sqrt{1-x^2}},\qquad 0<x<1,
+\]
+which extends continuously to $[0,1]$, and
+\begin{equation}\label{eq:Clin}
+ C_{\rm lin}=\frac{\gamma_{\E}+4\log2}{\pi^2}
+   +\frac1{2\pi}\int_0^1\frac{J_*(x)}{\sqrt{1-x^2}}\,\dd x
+   =0.08225251457315\ldots
+\end{equation}
+This is the constant of \cite[Eq.~(79)]{Xu}.
+
+\begin{theorem}\label{thm:xu}
+For every $q_0>0$, uniformly for $|q|\le q_0$ and $n\ge2$,
+\begin{equation}\label{eq:xu}
+ d_n(q)=-\frac1{2n+1}+
+ \frac{q}{n^2}\left(\frac{\log n}{\pi^2}+C_{\rm lin}\right)
+ +O\left(\frac{\log^2 n}{n^3}\right).
+\end{equation}
+\end{theorem}
+
+At $q=1$ this is the expansion in \cite[Conj.~4.6]{Xu}, with the constant
+$C_\alpha$ of that conjecture equal to $C_{\rm lin}$. Xu proved the linear
+statement $\dot d_n(0)=n^{-2}(\pi^{-2}\log n+C_{\rm lin})+o(n^{-2})$
+\cite[Cor.~4.5]{Xu} and noted that $C_\alpha=C_{\rm lin}$ requires the
+nonlinear remainder to be $o(n^{-2})$. The proof of Theorem~\ref{thm:xu}
+shows that this remainder is $O(n^{-3}\log^2 n)$.
+
+\begin{remark}
+The proof gives the error term of \eqref{eq:xu} in the form
+\[
+ O\big(|q|\,n^{-3}\log n+q^2n^{-3}\log^2 n\big),
+\]
+uniformly for $|q|\le q_0$ and $n\ge2$. The first part is the error of the
+first variation at $q=0$, and the second is the nonlinear remainder.
+\end{remark}
+
+\begin{remark}
+Theorem~\ref{thm:xu} does not control differences of the error term in $n$.
+The hypothesis on consecutive differences in \cite[Prop.~4.7]{Xu} is
+therefore not established here.
+\end{remark}
+
+\subsection*{Jacobi-type weights}
+The weight of Theorem~\ref{thm:xu} belongs to a class for which the main
+estimates of this paper hold. Fix exponents $\alpha,\delta\ge-1/2$ and a real
+function $W$ that is analytic in a neighborhood of $[0,\pi]$. For real $q$
+consider the weights
+\[
+ (1-x)^\alpha(1+x)^\delta e^{qV(x)},\qquad V(x)=W(\arccos x),\qquad -1<x<1 .
+\]
+The factor $e^{qV}$ is an analytic function of the angle $\theta=\arccos x$
+on $[0,\pi]$. Near $x=1$ it is an analytic function of $\sqrt{1-x}$, and
+near $x=-1$ of $\sqrt{1+x}$; it need not be analytic in $x$ there.
+Chenevier's weight is the case $\alpha=\delta=0$, $q=1$ and
+$W(\theta)=\log((\pi/2-\theta)/\cos\theta)$. Let $a_n(q)$ and $b_n(q)$ be the
+recurrence coefficients of the orthonormal polynomials $p_n$ of these
+weights, $xp_n=a_{n+1}p_{n+1}+b_np_n+a_np_{n-1}$. At $q=0$ they are the
+coefficients of the Jacobi weight, given in \eqref{eq:jacobi} for $n\ge2$.
+
+\begin{thmx}\label{thm:A}
+For every $q_0>0$, uniformly for $|q|\le q_0$ and $n\ge2$,
+\[
+ a_n(q)=a_n(0)+O\big(|q|\,n^{-3}\log n\big),\qquad
+ b_n(q)=b_n(0)+O\big(|q|\,n^{-3}\log n\big).
+\]
+\end{thmx}
+
+So the factor $e^{qV}$ changes the recurrence coefficients only beyond the
+order $n^{-2}$. The logarithm cannot be removed. The weights
+$(1-x)((\arcsin x)/x)^q$ belong to the class, with exponents $(1,0)$ and the
+function $W$ of Chenevier's weight. For them
+\[
+ a_n(q)=a_n(0)+\frac{q}{4n^3}\Big(\frac{\log n}{\pi^2}+C_{\rm lin}\Big)
+ +O\big(|q|\,n^{-4}\log^2n\big)
+\]
+uniformly for $|q|\le q_0$ and $n\ge2$, and $b_n(q)-b_n(0)$ is not
+$o(n^{-3}\log n)$ for any $q\ne0$ (Proposition~\ref{prop:sharp}).
+
+\begin{remark}
+The proof of Theorem~\ref{thm:xu} applies to other even factors. Let
+$\alpha=\delta=0$, and let $W$ be symmetric about $\pi/2$, so
+that $\Phi(x)=W(\arccos x)$ is even. Define $Q_n$ and $d_n$ as above for the
+weight $e^{q\Phi}$. Then, uniformly for $|q|\le q_0$ and $n\ge2$,
+\[
+ d_n(q)=-\frac1{2n+1}+\frac{q}{2\pi n^2}
+ \big(a(\log n+\gamma_{\E}+4\log2)+I_U\big)
+ +O\Big(\frac{\log^2n}{n^3}\Big),
+\]
+where $a=-W'(0)$ and $I_U$ is the integral in \eqref{eq:profile} for
+$U=W|_{[0,\pi/2]}$; see the end of Section~\ref{sec:xu}. The explicit terms
+depend on $W$ only through $a$ and $I_U$. The constant in the error term
+depends on $W$ and $q_0$. The coefficient of $n^{-2}\log n$ is
+$-qW'(0)/(2\pi)$.
+\end{remark}
+
+\subsection*{Method}
+Write the weight as $\exp(q\Phi)$ with $\Phi(x)=\log(\arcsin x/x)$. The
+ratio $r_n$ is the quotient of the squared norms of the monic polynomials of
+degree $n$ for the measures $(1-x)\exp(q\Phi)\,\dd x$ and
+$\exp(q\Phi)\,\dd x$ (Lemma~\ref{lem:ratio}). Its logarithmic derivative in
+$q$ is the difference of two diagonal matrix entries of multiplication by
+$\Phi$, taken in the orthonormal bases of the two measures. So the second
+derivative of $d_n$ in $q$ is controlled once those diagonal entries are
+known to converge to a common limit at the rate $n^{-2}\log n$, with
+derivatives in $q$ of order $n^{-3}\log^2 n$, uniformly in $q$. This is
+Lemma~\ref{roughlem}. It follows from a bound for the simultaneous
+differences $H_{i+1,j+1}-H_{ij}$ of the multiplication matrix at $q=0$
+(Lemma~\ref{freeze}), which is then carried to all bounded $q$ by the
+Toda-type equation that the matrix satisfies in $q$. Both lemmas hold for
+every weight of the class described above, and they are proved in that
+generality. Theorem~\ref{thm:A} follows from Lemma~\ref{roughlem}, because
+the Toda-type equation expresses the derivatives of $a_n$ and $b_n$ in $q$
+through such differences. The logarithm in the bound of Lemma~\ref{freeze}
+cannot be removed (Proposition~\ref{prop:log}).
+
+The first variation at $q=0$ is evaluated in Section~\ref{sec:linear}. The
+underlying identity is \cite[Thm.~4.2]{Xu} and the asymptotic average of
+Lemma~\ref{lem:singular} is \cite[Lemma~4.3]{Xu}. We include short proofs of
+both, so that the paper uses only classical facts about Legendre and Jacobi
+polynomials.
+
+\subsection*{Relation to known results}
+For positive factors analytic in the interval variable near the closed
+interval, Kuijlaars, McLaughlin, Van Assche and Vanlessen~\cite{KMVV} give
+complete expansions of the recurrence coefficients. In these expansions the
+factor first enters at order $n^{-3}$ \cite[Remark~1.11]{KMVV}.
+Theorem~\ref{thm:A} gives the same order up to a logarithm for factors that
+are analytic in the angle only, and the logarithm cannot be removed in
+general (Proposition~\ref{prop:sharp}). The function $\Phi$ is
+analytic in the angle $\arccos x$ with nonzero derivative at the angular
+endpoints. This gives a square-root correction at $x=\pm1$ and precludes
+analyticity in $x$ there. The general Jacobi setting of
+Trogdon~\cite{Trogdon} requires a factor with Lipschitz derivative on the
+closed interval, or, in the Chebyshev-like case, a factor whose derivative
+is at least in $L^p$ for some $p>4$. For $q\ne0$ the derivative of the
+factor $e^{q\Phi}$ is of order $(1-x^2)^{-1/2}$ at the endpoints. It is
+unbounded and belongs to no $L^p$ with $p\ge2$, so neither condition holds.
+A logarithmic factor at an endpoint has a stronger effect: for the weights
+$\log(2k/(1-x))$, $k\ge1$, the recurrence coefficients differ from those of
+the corresponding Jacobi weight, which is the Legendre weight for $k>1$ and
+the weight $1+x$ for $k=1$, at order $n^{-2}/\log^2n$ \cite{CD,DP}.
+
+The problem can also be viewed on the unit circle. The circle measure
+of~\cite{Xu} has density proportional to $|1-e^{i\theta}|\,e^{V(\theta)}$ on
+$(-\pi,\pi)$, with $V(\theta)=V(0)-|\theta|/\pi+O(\theta^2)$ at $\theta=0$.
+This is a Fisher--Hartwig singularity whose background has a corner at the
+singular point. For backgrounds that are analytic and nonvanishing near the
+circle, Mart\'inez-Finkelshtein, McLaughlin and Saff~\cite{MFMS} determine
+the Verblunsky coefficients up to an error $O(n^{-2})$.
+Theorem~\ref{thm:xu} gives a term of order $n^{-2}\log n$, so that error
+bound does not extend to the present weight. By the remark after
+Theorem~\ref{thm:A} the coefficient of this term is proportional to the
+slope $W'(0)$, which is what produces the corner.
+The asymptotics of Toeplitz determinants of Deift, Its and
+Krasovsky~\cite{DIK} are stated for $V$ of class $C^\infty$, and for $V$
+whose Fourier coefficients satisfy $\sum_k|k|^s|V_k|<\infty$ with a certain
+$s>1$. This corner gives $|V_k|$ of order $k^{-2}$, so that sum diverges. Xu
+already points out that the regularity assumptions of~\cite{DIK} would have
+to be verified at this point. The $\bar\partial$ steepest descent method
+yields asymptotics of the coefficients under finite smoothness: for
+strictly positive weights on the circle in the work of McLaughlin and
+Miller~\cite{MM}, and for Chebyshev-type weights with a positive factor in
+$C^m[-1,1]$, $m\ge3$, in that of Yattselev~\cite{Yat}, which
+\cite{Trogdon} extends. Here the circle density vanishes at $\theta=0$,
+and for $q\ne0$ the factor $e^{q\Phi}$ is not differentiable at $\pm1$.
+
+Lemma~\ref{freeze} is an estimate for a function of a Jacobi matrix. For
+the heat semigroup of the Jacobi matrices of the classical Jacobi
+polynomials, Arenas, Ciaurri and Labarga~\cite{ACL} bound the differences
+of the kernel in one index. The bound \eqref{rawone} is for a simultaneous
+shift of both indices, and it decays in the smaller index.
+
+\section{Setting and notation}\label{sec:setting}
+Fix $\alpha,\delta\ge-1/2$, a real function $W$ analytic in a neighborhood
+of $[0,\pi]$, and $q_0>0$. For $|q|\le q_0$ set
+\begin{equation}\label{eq:deformed}
+ \dd\mu_q(u)=(1-u)^\alpha(1+u)^\delta e^{qV(u)}\,\dd u,
+ \qquad V(u)=W(\arccos u),\qquad -1<u<1.
+\end{equation}
+Let $p_n$ denote the orthonormal polynomials for \eqref{eq:deformed}, with
+positive leading coefficients. The matrix $J(q)$ of multiplication by $u$
+on this basis has recurrence
+\[
+ up_n=a_{n+1}p_{n+1}+b_np_n+a_np_{n-1},\qquad a_0=0 .
+\]
+A dot denotes a derivative in $q$. These derivatives exist by analyticity of
+the moments and positivity of the real Gram matrices. Polynomials are dense
+for these measures on the compact interval, so the matrix of multiplication
+by $V$ is given by functional calculus,
+\[
+ H_{ij}(q)=\int Vp_ip_j\,\dd\mu_q,\qquad H(q)=V(J(q)).
+\]
+For an infinite matrix $A$ on $\ell^2(\Zp)$ set
+$(\D A)_{ij}=A_{i+1,j+1}-A_{ij}$. For $i,j\ge0$ put $m=1+\min(i,j)$,
+$M=1+\max(i,j)$ and $d=1+|i-j|$. Write $L(x)=1+\log x$ for $x\ge1$ and
+\[
+ \wh_k=\frac1\pi\int_0^\pi W(\theta)\cos(k\theta)\,\dd\theta .
+\]
+Throughout, $C$ and $c$ denote positive constants that may change from line
+to line. They and the constants in $O$-terms may depend on $\alpha$,
+$\delta$, $W$ and $q_0$, and in Section~\ref{sec:linear} on the function
+$U$ fixed there, but not on the indices or on $q$.
+
+At $q=0$ the measure is a Jacobi measure. With $S=2n+\alpha+\delta$ and $n$
+large,
+\begin{equation}\label{eq:jacobi}
+ b_n(0)=\frac{\delta^2-\alpha^2}{S(S+2)},\qquad
+ a_n(0)^2=\frac{4n(n+\alpha)(n+\delta)(n+\alpha+\delta)}{S^2(S^2-1)} .
+\end{equation}
+Hence $a_n(0)-1/2$ and $b_n(0)$ are $O(n^{-2})$, with expansions analytic in
+$1/n$ near zero, and their forward differences are $O(n^{-3})$.
+
+\section{Simultaneous differences at the Jacobi weight}\label{sec:initial}
+\begin{lemma}\label{freeze}
+At $q=0$ we have $|H_{ij}|\le C d^{-2}$ and
+\begin{equation}\label{rawone}
+ |(\D H)_{ij}|\le C L(m)m^{-1}M^{-2}.
+\end{equation}
+\end{lemma}
+\subsection{Resolvent bounds}
+Write $J=J(0)$. At the negative endpoint conjugate $-J$ by
+$\operatorname{diag}((-1)^j)$, changing only the sign of $b_n$ relative to
+$J$. The factor $(-1)^{i+j}$ does not affect simultaneous differences. Use
+$J$ for either resulting matrix, and write $R=(\cosh t-J)^{-1}$,
+$0<t\le t_0$. Here $t_0\le1/16$ is fixed so small that $W$ is analytic in a
+neighborhood of the closed rectangle $0\le\operatorname{Re}\theta\le\pi$,
+$|\operatorname{Im}\theta|\le t_0$.
+The classical Jacobi bounds of Szeg\H{o}~\cite[Thm.~7.32.2]{Szego}, reflected
+at the other endpoint and combined with the squared norm of order $1/n$,
+give $p_n^2\dd\mu_0\le C(1-u^2)^{-1/2}\dd u$ uniformly, since both exponents
+are at least $-1/2$. An explicit constant is given by Erd\'elyi, Magnus and
+Nevai~\cite[Thm.~1]{EMN}. In particular, for all $i,j\ge0$ and
+$0<t\le t_0$,
+\begin{equation}\label{kernel}
+ R_{ii}\le C/t,\qquad |R_{ij}|\le Ct^{-1} e^{-t|i-j|}.
+\end{equation}
+The first inequality holds because
+$\int_{-1}^1(1-u^2)^{-1/2}(\cosh t-u)^{-1}\,\dd u=\pi/\sinh t$.
+For the second inequality, if $l=|i-j|\ge1$, the polynomial
+$(1-T_l(x)/T_l(\cosh t))/(\cosh t-x)$ has degree $l-1$ and hence zero
+$(i,j)$ entry at $J$. Subtract it and use Cauchy--Schwarz for the resolvent
+measure and $|T_l|\le1$, $T_l(\cosh t)=\cosh(lt)$. Here $T_l$ is the
+Chebyshev polynomial.
+\subsection{Small distances from the spectral edge}
+Suppose $i\le j$, $0<t\le t_0$ and $m$ large, and put $\eta=t+m^{-1}$. We
+first show
+\begin{equation}\label{local}
+ |(\D R)_{ij}|\le C\eta\, e^{-t|i-j|}/t .
+\end{equation}
+Set $z=\cosh t$. Let $\varphi_\nu$ be the orthonormal polynomials for the
+chosen (possibly reflected) Jacobi matrix and let $\chi$ denote their
+orthogonality measure. Define
+\[
+ \Lambda_\nu=\varphi_\nu(z),\qquad
+ \Psi_\nu=\int_{-1}^1\frac{\varphi_\nu(x)}{z-x}\,\dd\chi(x).
+\]
+For integer indices $0\le\mu\le\nu$ we have
+\begin{equation}\label{eq:factor}
+ R_{\mu\nu}=\Lambda_\mu\Psi_\nu .
+\end{equation}
+Indeed $(\varphi_\mu(z)-\varphi_\mu(x))/(z-x)$ has degree at most $\mu-1$ in
+$x$ and is orthogonal to $\varphi_\nu(x)$. Both scalar sequences satisfy the
+homogeneous three-term equation in every positive degree. For $\Psi_\nu$ the
+source is $\int\varphi_\nu\,\dd\chi=0$ there.
+
+Take $N_\eta=\lfloor 1/(4\eta)\rfloor$, and
+\[
+ \Lambda^*=\max_{i-N_\eta\le\mu\le i}|\Lambda_\mu|,\qquad
+ \Psi^*=\max_{j\le\nu\le j+N_\eta}|\Psi_\nu|.
+\]
+Here $N_\eta\asymp1/\eta$ for large $m$, and $N_\eta\le m/4$ because
+$\eta\ge1/m$. So both windows consist of indices at least $3m/4-1$. Every
+pair in this rectangle is ordered, even if $i=j$. Taking the two maxima together in
+\eqref{eq:factor} and using \eqref{kernel} gives
+$\Lambda^*\Psi^*\le C e^{-t(j-i)}/t$, since $\nu-\mu\ge j-i$.
+
+On either interval let $y$ denote the corresponding solution and $y^*$ its
+maximum there. At interior points the centered second difference of $y$ is
+bounded by $C\eta^2y^*$, by $a_\nu=1/2+O(m^{-2})$, $b_\nu=O(m^{-2})$ and
+$\cosh t-1=O(t^2)$. The increment adjoining $i$ on the left or $j$ on the
+right is bounded by $2y^*/N_\eta+CN_\eta\eta^2y^*\le C'\eta y^*$, by
+averaging the $N_\eta$ increments. The recurrence at that endpoint bounds the value one step
+outside by $Cy^*$, since the corresponding $a_\nu$ is bounded away from
+zero. Substituting this bound at the endpoint gives the same
+second-difference bound there, and hence the same first-difference bound
+for the outward step. The outward step is needed only for $\Lambda$, from
+$i$ to $i+1$.
+
+In particular $|\Lambda_{i+1}-\Lambda_i|\le C\eta\Lambda^*$ and
+$|\Psi_{j+1}-\Psi_j|\le C\eta\Psi^*$, while $|\Psi_{j+1}|\le\Psi^*$. The
+translated pair $(i+1,j+1)$ also obeys \eqref{eq:factor}, so
+\[
+ (\D R)_{ij}=(\Lambda_{i+1}-\Lambda_i)\Psi_{j+1}
+             +\Lambda_i(\Psi_{j+1}-\Psi_j),
+\]
+which is at most $C\eta\Lambda^*\Psi^*$ in absolute value. This proves
+\eqref{local}. No homogeneous equation for a resolvent column at its source
+is needed. For bounded $m$ the estimate follows from \eqref{kernel}
+directly.
+
+\subsection{The two cuts and the distant contour}
+\begin{proof}[Proof of Lemma~\ref{freeze}]
+Let $\mathcal E$ be the ellipse with foci $\pm1$ through $\pm\cosh t_0$,
+that is, the set of points $\cos(\varphi\pm it_0)$ with $0\le\varphi\le\pi$.
+The cosine maps the rectangle $0<\operatorname{Re}\theta<\pi$,
+$|\operatorname{Im}\theta|<t_0$ conformally onto the interior of
+$\mathcal E$ with the segments $[1,\cosh t_0)$ and $(-\cosh t_0,-1]$
+removed. So $V(z)=W(\arccos z)$ is analytic in this slit domain and
+continuous up to its boundary, on both sides of the two segments. At
+$x=\cosh t$ the boundary values are $\arccos(x\pm i0)=\mp it$, and at
+$x=-\cosh t$ they are $\pi\mp it$. For $-1<u<1$, Cauchy's formula over the
+boundary of the slit domain gives
+\[
+ V(u)=\frac1{2\pi i}\oint_{\mathcal E}\frac{V(z)}{z-u}\,\dd z
+  +\sum_{s=\pm1}\int_0^{t_0}\frac{\rho_s(t)}{\cosh t-su}\,\dd t ,
+\]
+where
+\[
+ \rho_+(t)=\frac{[W(-it)-W(it)]\sinh t}{2\pi i},\qquad
+ \rho_-(t)=\frac{[W(\pi+it)-W(\pi-it)]\sinh t}{2\pi i}
+\]
+are the jumps of $V$ across the two segments, with the Jacobian $\sinh t$.
+The tips $\pm1$ contribute nothing because $V$ is bounded. Expanding $W$
+at $0$ and at $\pi$ gives
+\[
+ \rho_s(t)=A_st^2+O(t^4),\qquad A_+=-W'(0)/\pi,\quad A_-=W'(\pi)/\pi .
+\]
+Multiply the formula for $V(u)$ by $p_i(u)p_j(u)$ and integrate against
+$\mu_0$. The order of integration may be exchanged, since
+$|\rho_s(t)|(\cosh t-su)^{-1}\le Ct^2/(\cosh t-1)\le2C$ for $|u|\le1$.
+Because $\int(z-u)^{-1}p_ip_j\,\dd\mu_0=((z-J(0))^{-1})_{ij}$, this splits
+$H(0)$ into a distant contour and two short cuts:
+\[
+ H_{ij}(0)=\frac1{2\pi i}\oint_{\mathcal E}V(z)
+   \big((z-J(0))^{-1}\big)_{ij}\,\dd z
+  +\sum_{s=\pm1}s^{i+j}\int_0^{t_0}\rho_s(t)R_{ij}\,\dd t .
+\]
+In the term with index $s$ the resolvent is $R=(\cosh t-J_s)^{-1}$, where
+$J_s$ has diagonal $s b_\nu(0)$ and off-diagonal $a_\nu(0)$. The factor
+$s^{i+j}$ comes from the diagonal conjugation at the negative end. We
+write $J$ for $J_s$ within the proof. Integration of \eqref{kernel}
+against $|\rho_s(t)|\le Ct^2$ gives the bound $C d^{-2}$ for the cut terms.
+
+\smallskip
+\noindent\emph{The distant contour.}
+In this part $J$ stands for $J(0)$ itself.
+The ellipse $\mathcal E$ is compact and disjoint from $[-1,1]$. For $z$ on
+it, the
+resolvent of every self-adjoint contraction is bounded in norm by a
+constant. If the contraction is tridiagonal, the entries of its resolvent
+decay exponentially in the distance of the indices: the Chebyshev
+subtraction above applies, with this norm bound and $\|T_l(A)\|_{\op}\le1$
+for a self-adjoint contraction $A$ in place of the Cauchy--Schwarz step, and
+with $|T_l(z)|\ge c\varrho^{\,l}$ for some $\varrho>1$ uniformly on the
+contour. In particular the entries of
+$(z-J)^{-1}$ are $O(e^{-c|i-j|})$. This is $O(d^{-2})$, and for $d>m$ it is
+also $O(m^{-1}M^{-2})$.
+
+Let $d\le m$ with $m$ large, and put $m_0=\lfloor m/2\rfloor$. Both
+indices are at least $m-1\ge m_0$. Let $J'$ and
+$J''$ be the compressions of $J$ to the indices $\nu\ge m_0$ and
+$\nu\ge m_0+1$, both relabelled to start at zero. The resolvent identity for
+removing the bond between $m_0-1$ and $m_0$ gives
+\[
+ \big((z-J)^{-1}\big)_{ij}=\big((z-J')^{-1}\big)_{i-m_0,j-m_0}+O(e^{-cm}),
+\]
+because the correction is a product containing the entry
+$((z-J)^{-1})_{i,m_0-1}$, and $i-m_0\ge m/2-1$. In the same way
+$((z-J)^{-1})_{i+1,j+1}=((z-J'')^{-1})_{i-m_0,j-m_0}+O(e^{-cm})$. The entries
+of $J''-J'$ are forward differences of the Jacobi coefficients at indices at
+least $m_0$. So $\|J''-J'\|_{\op}=O(m^{-3})$, and by the resolvent identity
+$(z-J'')^{-1}-(z-J')^{-1}=(z-J'')^{-1}(J''-J')(z-J')^{-1}$ the two resolvents
+differ by $O(m^{-3})$ in norm. Hence the distant contour contributes $O(m^{-3})$ to
+$(\D H)_{ij}$, which is $O(m^{-1}M^{-2})$ because $M<2m$.
+
+\smallskip
+\noindent\emph{The cuts.}
+Here $J=J_s$ again. Assume $i\le j$. If $d\ge m$, integrate \eqref{local} over the entire short
+cut against the density $O(t^2)$. The bound is $O(d^{-3}+m^{-1}d^{-2})$ for
+$d\ge 2$, which is $O(m^{-1}M^{-2})$ because $M<2d$. If $d<m$, then $M<2m$.
+We may take $m$ large. The part $0<t<K_0/m$ costs $O(m^{-3})$ by
+\eqref{local}, for any large fixed $K_0$.
+
+\smallskip
+\noindent\emph{Comparison on a tail for $K_0/m\le t\le t_0$.}
+Let $z=\cosh t$ and write $J^{[1]}_{\nu k}=J_{\nu+1,k+1}$. In every row
+$\nu\ge1$ the simultaneous shift preserves the Kronecker delta, giving the
+identity
+\[
+ (z-J^{[1]})\D R=(\D J)R .
+\]
+This is a local equation for a fixed column $j$. It makes no identification
+of a translated inverse with the inverse of a compression. The off-diagonal
+entries of $z-J^{[1]}$ are negative at either end: in row $\nu$ they are
+$-a_{\nu+1}(0)$ and $-a_{\nu+2}(0)$, since the matrix used at the negative
+end differs from $J(0)$ only in the sign of its diagonal.
+
+For $\nu\ge m/4-O(1)$ the matrix $z-J^{[1]}$ applied to $1$ or
+$e^{\pm t\nu/2}$ gives at least $ct^2$ times that function. Indeed
+$\cosh t-\cosh(t/2)\ge c_0t^2$, while the coefficients differ from $1/2$
+and $0$ by $O(m^{-2})$. Take $K_0$ sufficiently large. For these
+tridiagonal equations the comparison principle follows at a negative
+minimum, since the row sum is positive and off-diagonal entries are
+negative. Apply it to a positive majorant plus and minus the solution,
+checking the left boundary and the lower limit at infinity.
+
+On the tail starting at $\lfloor m/4\rfloor$, the source is bounded by
+$C m^{-3}/t$, by \eqref{kernel}. The boundary value is $O(1)$ by
+\eqref{local}, since $mt\ge K_0$. The solution tends to zero at infinity.
+With $\nu_0=\lfloor m/4\rfloor$ take the majorant
+\[
+ Cm^{-3}t^{-3}+C'e^{-t(\nu-\nu_0)/2},\qquad \nu\ge\nu_0 .
+\]
+Applying $z-J^{[1]}$ to its first term gives at least $cCm^{-3}t^{-1}$,
+which dominates the source for large $C$, and to its second term a
+nonnegative quantity. At $\nu=\nu_0$ the second term dominates the boundary
+value for large $C'$. For $K_0/m\le t\le t_0$, every column $j\ge i$ and
+every row $\nu\ge m/2-2$ this gives
+\begin{equation}\label{approx}
+ |(\D R)_{\nu j}|\le C m^{-3}t^{-3}.
+\end{equation}
+The exponential term is absorbed since $(mt)^3 e^{-cmt}$ is bounded.
+
+\smallskip
+\noindent\emph{The first difference for $d<m$.}
+Use \eqref{local} up to $K_0/m$, giving $O(m^{-3})$, and then integrate
+\eqref{approx} at $\nu=i$ against the density $O(t^2)$. This costs
+$O(m^{-3}L(m))$ and proves \eqref{rawone}. Bounded $m,d$ follow from
+boundedness of $V$.
+\end{proof}
+
+\section{Propagation in the deformation parameter}\label{sec:prop}
+We work on the interval $|q|\le q_0$. The bounds below are uniform on it.
+\subsection{A uniform bound off the diagonal}
+The inverse estimate used here is a special case of norm-controlled
+inversion for matrices with polynomial decay, cf.~\cite{GK}. We give a
+direct argument uniform in the section size. For a square matrix $A$ on an
+interval of integer indices set
+\[
+ \dec{A}=\sup_{i,j}(1+|i-j|)^2|A_{ij}|,\qquad
+ S(A)=\max\Big\{\sup_i\sum_j |A_{ij}|,\sup_j\sum_i |A_{ij}|\Big\}.
+\]
+Then $S(A)\le C \dec{A}$ and
+\[
+ \dec{AB}\le 4\big(\dec{A}S(B)+S(A)\dec{B}\big)
+\]
+by splitting the sum at half the index distance. Also
+$S(A)\le C \dec{A}^{1/3}\|A\|_{\op}^{2/3}$, since a split at distance
+$\ell$ bounds each sum by $C(\sqrt{\ell}\,\|A\|_{\op}+\dec{A}/\ell)$.
+Take $\ell\asymp\max(1,(\dec{A}/\|A\|_{\op})^{2/3})$ and use
+$\|A\|_{\op}\le S(A)$. Zero matrices are understood separately.
+
+If $V$ vanishes identically then $H=0$ and there is nothing to prove, so
+assume that it does not.
+Let $G$ be any leading principal section of $\exp(qH(0))$.
+The product inequality and Lemma~\ref{freeze} give uniform bounds on
+$\dec{\,\cdot\,}$ for the exponentials by their power series, hence for $G$
+too. There are constants $0<c_1<c_2$ with $c_1I\le G\le c_2I$, since $V$ is
+bounded: $c_1=e^{-q_0\|V\|_\infty}$ and $c_2=e^{q_0\|V\|_\infty}$ serve for
+every section and every $|q|\le q_0$. Set $E=I-G/c_2$, so
+$\|E\|_{\op}\le r=1-c_1/c_2<1$. For
+$x_k=\dec{E^{2^k}}/r^{2^k}$ the two inequalities give
+$x_{k+1}\le C_1x_k^{4/3}$ with $C_1\ge1$, because
+$\dec{A^2}\le8\dec{A}S(A)\le C\dec{A}^{4/3}\|A\|_{\op}^{2/3}$ and
+$\|E^{2^k}\|_{\op}\le r^{2^k}$. Hence
+$\log x_{k+1}+3\log C_1\le\frac43(\log x_k+3\log C_1)$, and $x_0$ is bounded
+uniformly. Therefore
+$\dec{E^{2^k}}\le r^{2^k}\exp(C_2(4/3)^k)$ with a uniform constant.
+These bounds are summable, and
+\[
+ G^{-1}=c_2^{-1}\prod_{k\ge0}(I+E^{2^k})
+\]
+has uniformly bounded $\dec{\,\cdot\,}$, by applying
+$\dec{A(I+B)}\le \dec{A}(1+C_3\dec{B})$ to partial products.
+
+The lower triangular change of orthonormal bases $\Theta$ from $q=0$ to $q$
+has row $n$ equal to the last row of $G^{-1}$ divided by
+$\sqrt{(G^{-1})_{nn}}$, with $G$ the section on $0,\ldots,n$.
+Indeed $G$ is the Gram matrix of the undeformed polynomials in the new
+measure, and that row gives a normalized polynomial orthogonal to lower
+degrees with positive leading coefficient. Thus $\dec{\Theta}$ is uniformly
+bounded. Consequently
+\begin{equation}\label{decay}
+ H(q)=\Theta\,\exp(qH(0))\,H(0)\,\Theta^{\mathsf T},\qquad
+ |H_{ij}(q)|\le C d^{-2}.
+\end{equation}
+
+\subsection{The deformation equation}
+For the Toda flow background see \cite{CS} and \cite{OR}.
+We derive the identities here for the bounded profile $V$. If
+$H_-,H_+$ denote the strictly lower and upper parts of $H$, set
+$K=(H_+-H_-)/2$. Differentiation of the orthonormality conditions shows
+that $\dot p$ has coefficient matrix $-H_--\operatorname{diag}(H)/2$
+in the basis $p$. Differentiating the entries of $H$ adds the contribution
+$H^2$ from the measure, by completeness. Thus the matrix equation
+and the two scalar equations (for $n\ge1$) are
+\begin{equation}\label{flowab}
+ \dot H=KH-HK,\qquad
+ \dot a_n=\tfrac12 a_n(H_{nn}-H_{n-1,n-1}),\qquad
+ \dot b_n=a_{n+1}H_{n,n+1}-a_nH_{n-1,n}.
+\end{equation}
+Indeed the polynomial derivative matrix is $K-H/2$ and
+$(K-H/2)H+H(K-H/2)^{\mathsf T}+H^2=KH-HK$.
+The middle identity follows from leading coefficients. For the last,
+differentiate $b_n=\int u p_n^2\,\dd\mu_q$ and use the recurrence. Since
+$a_0=0$, the last identity also holds for $n=0$, without its second term.
+All differentiations of individual polynomials are justified by positive
+moment matrices and bounded $V$. Products in \eqref{flowab} are absolutely
+convergent by \eqref{decay}. In entries the matrix equation is
+\begin{equation}\label{flow}
+ \dot H_{ij}=\sum_{h\ge0} w_{ij}(h) H_{ih} H_{hj},\qquad
+ w_{ij}(h)=\tfrac12(\sgn(h-i)+\sgn(h-j)).
+\end{equation}
+
+\subsection{First differences and the diagonal}
+\begin{lemma}\label{roughlem}
+Estimate \eqref{rawone} holds throughout $|q|\le q_0$. Moreover
+\begin{equation}\label{dcontrol}
+ H_{nn}(q)=\wh_0+O(n^{-2}L(n)),\qquad
+ \dot H_{nn}(q)=O(n^{-3}L(n)^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By symmetry let $I=i+1\le I'=j+1$, and write $\sigma=h+1$ for the middle index
+in \eqref{flow}. For a cutoff $N\ge1$ put $\kappa=\min(I,N)$ and let
+$Y_N(q)$ be the supremum over $i\le j$ of
+\[
+ \frac{\kappa(\kappa+d)^2}{L(\kappa)}\,|(\D H)_{ij}(q)| .
+\]
+For other pairs of indices the truncated minimum is defined in the same
+way from the smaller index. The supremum is finite at fixed $N$ by
+\eqref{decay} and measurable in $q$, as a supremum of continuous functions.
+At $q=0$ it is bounded independently of $N$ by \eqref{rawone}, since
+$x(x+d)^2/L(x)$ increases for $x\ge1$ and $\kappa\le I$.
+
+Translating the middle index in \eqref{flow} along with the two outer
+indices preserves the sign weight. The additional boundary term, from
+$h=0$ in the translated sum, costs $O(I^{-2}{I'}^{-2})$ by \eqref{decay}.
+On the common range the difference product rule gives
+\[
+ (\D\dot H)_{ij}=\sum_{h\ge0} w_{ij}(h)
+   \big[(\D H)_{ih}H_{h+1,j+1}+H_{ih}(\D H)_{hj}\big]
+   +O(I^{-2}{I'}^{-2}).
+\]
+For $\sigma\ge I/2$, both inner truncated minima are at least
+$\max(1,\kappa/2)$. For every integer $k$,
+\begin{equation}\label{conv}
+ \sum_{g\in\mathbb Z}\frac{1}{(x+|g|)^2(y+|k-g|)^2}
+ \le\frac{C(x^{-1}+y^{-1})}{(x+y+|k|)^2},\qquad x,y\ge1 .
+\end{equation}
+Indeed at least one denominator base is half the total or larger.
+Consider the product $(\D H)_{ih}H_{h+1,j+1}$ and put $g=h-i$, $k=j-i$. The
+truncated minimum $\kappa_1$ of the pair $(i,h)$ satisfies
+$\max(1,\kappa/2)\le\kappa_1\le\kappa$. By the definition of $Y_N$, and
+since $L$ increases,
+\[
+ |(\D H)_{ih}|\le Y_N\,\frac{L(\kappa_1)}{\kappa_1(\kappa_1+1+|g|)^2}
+  \le Y_N\,\frac{2L(\kappa)}{\kappa}\,\frac{1}{(\kappa/2+1+|g|)^2},
+\]
+while $|H_{h+1,j+1}|\le C(1+|k-g|)^{-2}$ by \eqref{decay}. By \eqref{conv}
+with $x=\kappa/2+1$ and $y=1$, the sum over $g$ is at most
+$CY_NL(\kappa)\kappa^{-1}(\kappa+d)^{-2}$, which is $CY_N$ after weighting.
+For the product $H_{ih}(\D H)_{hj}$ the truncated minimum $\kappa_2$ of the
+pair $(h,j)$ is at least $\max(1,\kappa/2)$. If $\kappa_2>\kappa$, use that
+$x\mapsto L(x)x^{-1}(x+d')^{-2}$ decreases for $x\ge1$ and every $d'\ge1$.
+The same bound then holds with $g$ and $k-g$ exchanged, and \eqref{conv}
+applies again.
+For $\sigma<I/2$ both distances are comparable to $I,I'$, respectively.
+Each undifferenced product is then $O(I^{-2}{I'}^{-2})$ by \eqref{decay},
+and there are fewer than $I$ of them, so they sum to $O(I^{-1}{I'}^{-2})$.
+Here $\kappa+d\le 2I'$. Integration gives
+\[
+ Y_N(q)\le C+C\Big|\int_0^q (1+Y_N(v))\,\dd v\Big| ,
+\]
+with a constant that does not depend on $N$.
+Gronwall in both directions and $N\to\infty$ give the first assertion.
+
+By \eqref{flowab}, $a_n(q)=a_n(0)+O(n^{-3}L(n))$. Hence
+$\Delta a_n=O(n^{-3}L(n))$, with $\Delta y_n=y_{n+1}-y_n$.
+Since $H_{n-1,n}$ is bounded and its forward difference in $n$ is
+$O(n^{-3}L(n))$, the last equation of \eqref{flowab} now gives
+$b_n(q)\to0$. For fixed $k\ge0$, $H_{n,n+k}\to\wh_k$ by finite paths for
+polynomials followed by uniform approximation of $V$: replacing $V$ by a
+polynomial $p$ changes each entry of either matrix by at most
+$\|V-p\|_\infty$. Indeed the limiting
+free full-line matrix has Fourier multiplier $\cos\theta$ and its function
+$V$ has multiplier $W(\theta)$ on $[0,\pi]$. Summing \eqref{rawone}
+along the main diagonal proves the first estimate in \eqref{dcontrol}.
+For the second, pair $h=n+k$ with $h=n-k$ in \eqref{flow} for
+$1\le k\le n/2$. The difference of the two squares costs at most
+$C k n^{-3}L(n)/(1+k)^2$ by telescoping \eqref{rawone} and using
+\eqref{decay}. The remaining tails sum to $O(n^{-3})$ by
+\eqref{decay}. This proves \eqref{dcontrol}.
+\end{proof}
+
+\subsection{The recurrence coefficients}
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+The entries of $J(q)$ are bounded by its norm, so $0<a_n\le1$. For the pair
+of indices $(n-1,n-1)$ we have $m=M=n$, and for $(n-1,n)$ we have $m=n$ and
+$M=n+1$. By \eqref{flowab} and Lemma~\ref{roughlem},
+\[
+ \dot a_n=\tfrac12a_n(\D H)_{n-1,n-1}=O(n^{-3}L(n))
+\]
+uniformly for $|q|\le q_0$. Hence $a_n(q)-a_n(0)=O(|q|\,n^{-3}L(n))$. The
+forward differences of the Jacobi coefficients are $O(n^{-3})$ for all
+$n\ge1$: for large $n$ by \eqref{eq:jacobi}, and for the remaining indices
+because the coefficients are bounded. So
+$a_{n+1}-a_n=O(n^{-3}L(n))$ as well. Since $H$ is bounded by \eqref{decay},
+\[
+ \dot b_n=(a_{n+1}-a_n)H_{n,n+1}+a_n(\D H)_{n-1,n}=O(n^{-3}L(n)),
+\]
+and integration in $q$ gives the estimate for $b_n$. Finally
+$L(n)\le C\log n$ for $n\ge2$.
+\end{proof}
+
+\section{First variation of the endpoint ratio}\label{sec:linear}
+In this section $U$ is a real function analytic in a neighborhood of
+$[0,\pi/2]$, and
+\[
+ \Phi(x)=U(\arccos |x|),\qquad w_q(x)=\exp(q\Phi(x)),\qquad -1<x<1.
+\]
+Let $Q_m(x;q)$ be monic orthogonal for $w_q(x)\,\dd x$, and put
+\[
+ r_m=\frac{Q_{m+1}(1)}{Q_m(1)},\qquad d_m=1-2r_m .
+\]
+All zeros of $Q_m$ belong to $(-1,1)$, so the ratios are defined and
+positive. Set
+\begin{equation}\label{eq:profile}
+ a=-U'(0),\quad b=U'(\pi/2),\quad W_*(v)=-\sin v\,U'(v),\quad
+ I_U=\int_0^{\pi/2}\frac{W_*'(v)-a}{\sin v}\,\dd v .
+\end{equation}
+The integral converges because $W_*'(0)=a$.
+
+\begin{lemma}\label{lem:ratio}
+For $\lambda=0,1$ let $h_m^{(\lambda)}(q)$ be the squared norm of the monic
+orthogonal polynomial of degree $m$ for $(1-x)^\lambda w_q(x)\,\dd x$, and
+let $p_m^{(\lambda)}$ be the corresponding orthonormal polynomial. Then
+\[
+ h_m^{(1)}=r_m h_m^{(0)},\qquad 0<r_m\le2,\qquad
+ \partial_q\log h_m^{(\lambda)}
+   =\int_{-1}^1\Phi\,\big(p_m^{(\lambda)}\big)^2(1-x)^\lambda w_q\,\dd x .
+\]
+\end{lemma}
+\begin{proof}
+The monic polynomial for $\lambda=1$ is $(Q_{m+1}-r_m Q_m)/(x-1)$ by
+orthogonality. Pairing it with $Q_m$ in that measure gives
+$h_m^{(1)}=r_m h_m^{(0)}$. The bound $r_m\le2$ follows by testing $Q_m$ in
+the norm minimum principle. The derivative in $q$ of a monic orthogonal
+polynomial has smaller degree, so it is orthogonal to that polynomial.
+Differentiating the squared norm therefore leaves only the derivative of
+the weight.
+\end{proof}
+
+\subsection{The identity at the Legendre point}
+From here to the end of the section a dot denotes the derivative at $q=0$.
+We use the Legendre normalization $P_m(1)=1$, with
+$\int_{-1}^1 P_m^2\,\dd x=2/(2m+1)$. The classical formulas used below are
+collected in \cite{DLMF}. Write $D=1-x^2$. The Legendre leading
+coefficients give $r_m(0)=(m+1)/(2m+1)$ and $d_m(0)=-1/(2m+1)$.
+
+\begin{lemma}[{\cite[Thm.~4.2]{Xu}}]\label{lem:xuid}
+For every continuous even function $\Phi$ on $[-1,1]$ and $m\ge1$,
+\begin{equation}\label{eq:xuid}
+ (2m+1)\dot d_m=-\frac12\int_{-1}^1\Phi(x)\,\big(D(P_m^2)'\big)'\,\dd x .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:ratio} holds for every bounded $\Phi$, with the same proof.
+At $q=0$ the orthonormal polynomials are $p_m$ for $\dd x$ and
+$\tilde p_m$ for $(1-x)\,\dd x$. With $\dot d_m=-2r_m\,\partial_q\log r_m$
+and $r_m(0)=(m+1)/(2m+1)$,
+\begin{equation}\label{eq:first}
+ (2m+1)\dot d_m=-2(m+1)\int_{-1}^1\Phi(x)
+   \big[(1-x)\tilde p_m(x)^2-p_m(x)^2\big]\,\dd x .
+\end{equation}
+The Christoffel--Darboux formula at the second argument $1$ reads
+\[
+ \frac{P_m(x)-P_{m+1}(x)}{1-x}=\frac1{m+1}\sum_{k=0}^m(2k+1)P_k(x).
+\]
+The left-hand side is orthogonal to all polynomials of degree less than $m$
+for $(1-x)\,\dd x$, so $\tilde p_m$ is a multiple of it. Pairing
+$P_m-P_{m+1}$ with the right-hand side in $\dd x$ gives
+\[
+ \int_{-1}^1\frac{(P_m-P_{m+1})^2}{1-x}\,\dd x=\frac{2}{m+1}.
+\]
+Therefore
+\[
+ (1-x)\tilde p_m^2=\frac{m+1}{2}\,\frac{(P_m-P_{m+1})^2}{1-x},\qquad
+ p_m^2=\frac{2m+1}{2}\,P_m^2 .
+\]
+Since $\Phi$ is even, only the even part of the bracket in \eqref{eq:first}
+contributes. The product $P_mP_{m+1}$ is odd, so the even part of
+$(P_m-P_{m+1})^2/(1-x)$ is
+$(P_m^2+P_{m+1}^2-2xP_mP_{m+1})/D$. The classical relation
+$DP_m'=(m+1)(xP_m-P_{m+1})$ gives
+\[
+ (m+1)^2\big(P_m^2+P_{m+1}^2-2xP_mP_{m+1}\big)
+   =D\big[(m+1)^2P_m^2+D(P_m')^2\big].
+\]
+Hence the even part of $2(m+1)[(1-x)\tilde p_m^2-p_m^2]$ equals
+\[
+ (m+1)^2P_m^2+D(P_m')^2-(m+1)(2m+1)P_m^2=D(P_m')^2-m(m+1)P_m^2 .
+\]
+By Legendre's equation $(DP_m')'=-m(m+1)P_m$, the last expression is
+$\frac12(D(P_m^2)')'$. Inserting this in \eqref{eq:first} proves
+\eqref{eq:xuid}.
+\end{proof}
+
+Now let $\Phi$ be as at the beginning of the section and write
+$\psi(x)=(1-x^2)\Phi'(x)$ on $0<x<1$. Then $\psi(\cos v)=W_*(v)$,
+$\psi(0+)=-b$ and $\psi(1-)=0$. On $[0,1]$, both $\Phi$ and $\psi$ extend
+absolutely continuously from the right of zero. Integrate \eqref{eq:xuid}
+by parts and use parity. The result is $2\int_0^1 \psi P_mP_m'\,\dd x$,
+without boundary terms because $D(1)=0$ and $(P_m^2)'(0)=0$. A second
+integration by parts gives
+\begin{equation}\label{eq:var}
+ (2m+1)\dot d_m=bP_m(0)^2-\int_0^1 \psi'(x)P_m(x)^2\,\dd x .
+\end{equation}
+The boundary contribution at zero is needed when the even extension of
+$\Phi$ has a corner. Switching to $v=\arccos x$ in \eqref{eq:var} gives
+\begin{equation}\label{eq:decomp}
+ (2m+1)\dot d_m=bP_m(0)^2+aS_m+R_m,\qquad
+ S_m=\int_0^{\pi/2}P_m(\cos v)^2\,\dd v ,
+\end{equation}
+where
+\[
+ R_m=\int_0^1 f(x)P_m(x)^2\,\dd x,\qquad
+ f(\cos v)=\frac{W_*'(v)-a}{\sin v}.
+\]
+The logarithm comes from $S_m$.
+
+\subsection{The singular integral}
+\begin{lemma}[{\cite[Lemma~4.3]{Xu}}]\label{lem:singular}
+With $M_m=\log m+\gamma_{\E}+4\log2$ and $m\ge2$,
+\[
+ S_m=\frac{M_m}{\pi m}+O(m^{-2}\log m).
+\]
+\end{lemma}
+\begin{proof}
+Put $t_j=4^{-j}\binom{2j}{j}$ and, as in \cite[Lemma~4.3]{Xu}, $\omega_j=t_j^2$ and
+$\cB_m=\sum_{j=0}^m \omega_j \omega_{m-j}$. The classical expansion
+$P_m(\cos\theta)=\sum_{j=0}^m t_jt_{m-j}\cos((m-2j)\theta)$ and Parseval's
+identity give $\int_0^\pi P_m(\cos\theta)^2\,\dd\theta=\pi\cB_m$, so
+$S_m=\pi\cB_m/2$ by parity. It remains to show, for $m\ge2$,
+\begin{equation}\label{eq:Bm}
+ \cB_m=\frac{2M_m}{\pi^2m}+O(m^{-2}\log m).
+\end{equation}
+
+\emph{The form of the expansion.}
+The exact relation $(j+1)\omega_{j+1}-j\omega_j=\omega_j/(4(j+1))$ and symmetry of the
+convolution yield
+\begin{equation}\label{eq:diffB}
+ (m+1)\cB_{m+1}-m \cB_m=\frac12\sum_{j=0}^m\frac{\omega_j}{j+1}\omega_{m-j}.
+\end{equation}
+Indeed, $(m+1)\cB_{m+1}=2\sum_{j=0}^m (j+1)\omega_{j+1}\omega_{m-j}$ and
+$m\cB_m=2\sum_{j=0}^m j\omega_j\omega_{m-j}$. The same exact relation telescopes to
+$\sum_{j\ge0} \omega_j/(j+1)=4/\pi$. By Stirling's formula,
+$\omega_j=1/(\pi j)+O(j^{-2})$ for $j\ge1$. For $j\le m/2$ insert
+$\omega_{m-j}=1/(\pi m)+O((1+j)/m^2)$ into \eqref{eq:diffB}. The total error
+here is $O(m^{-2}\log m)$. The other half has the same bound since
+$\omega_j/(j+1)=O(m^{-2})$ there. Extending the sum of $\omega_j/(j+1)$ to infinity
+costs $O(m^{-2})$ after the factor $1/m$. Therefore, for $m\ge2$,
+\begin{equation}\label{eq:stepB}
+ (m+1)\cB_{m+1}-m \cB_m=\frac{2}{\pi^2m}+O(m^{-2}\log m).
+\end{equation}
+Summation gives, for some constant $c_*$ and all $m\ge2$,
+\begin{equation}\label{eq:formB}
+ m\cB_m=\frac{2}{\pi^2}(\log m+c_*)+O(m^{-1}\log m).
+\end{equation}
+
+\emph{The constant.}
+Let $0<z<1$ and $\Lambda=\log(1/(1-z))$. The generating function of
+$\omega_j$ is the hypergeometric function with parameters $(1/2,1/2;1)$, that
+is, $\sum_j \omega_jz^j=(2/\pi)K(\sqrt z)$ with the complete elliptic integral
+$K$. As $z\to1$ one has $K(\sqrt z)=\frac12\Lambda+2\log2+o(1)$. Squaring,
+\[
+ \sum_{m\ge0}\cB_mz^m=\frac{1}{\pi^2}\big(\Lambda^2+8\log2\,\Lambda\big)
+   +o(\Lambda).
+\]
+On the other hand
+$\Lambda^2=\sum_{m\ge2}2\mathsf H_{m-1}z^m/m$ with the harmonic numbers
+$\mathsf H_{m-1}=\log m+\gamma_{\E}+O(1/m)$, so
+$\sum_{m\ge1}(\log m)z^m/m=\frac12\Lambda^2-\gamma_{\E}\Lambda+O(1)$.
+Inserting \eqref{eq:formB} gives
+\[
+ \sum_{m\ge0}\cB_mz^m=\frac1{\pi^2}\Lambda^2
+    +\frac{2}{\pi^2}(c_*-\gamma_{\E})\Lambda+O(1).
+\]
+Both expansions pass from the coefficients to the function, so no
+Tauberian argument is involved. Comparing the coefficients of $\Lambda$
+gives $c_*=\gamma_{\E}+4\log2$, which is \eqref{eq:Bm}.
+\end{proof}
+
+\subsection{The regular integral}
+\begin{lemma}\label{lem:regular}
+For $R_m$ in \eqref{eq:decomp} and $I_U$ in \eqref{eq:profile},
+\[
+ R_m=\frac{I_U}{\pi m}+O(m^{-2}).
+\]
+\end{lemma}
+\begin{proof}
+The quotient defining $f(\cos v)$ has a removable singularity at zero,
+so it extends analytically in the angle. We show
+\begin{equation}\label{eq:weakone}
+ k\int_0^1 fP_k^2\,\dd x =
+        \frac1\pi\int_0^1\frac{f}{\sqrt D}\,\dd x+O(k^{-1}).
+\end{equation}
+Extend $f$ evenly to $[-1,1]$. The function $f(\cos\theta)$ is continuous
+and piecewise analytic on $[0,\pi]$, with a possible corner at $\pi/2$.
+Thus its cosine coefficients are $O(j^{-2})$ by integration by parts.
+The measure $(k+\frac12)P_k^2\,\dd x$ on $[-1,1]$ has total mass one. It is
+the spectral measure of the Legendre Jacobi matrix at the basis vector of
+index $k$. In that recurrence the diagonal vanishes and the off-diagonal
+coefficients are $1/2+O(k^{-2})$ near degree $k$.
+
+For $1\le j\le k/2$, compare the central $T_j$ moment of the Legendre
+Jacobi matrix in a window of radius $j$ around $k$ with that of the free
+full-line matrix. Here $T_j$ is the Chebyshev polynomial. Compression to
+the two windows leaves the moments unchanged by finite propagation. The
+compressed matrices $A,B$ are self-adjoint contractions and
+$\|A-B\|_{\op}=O(k^{-2})$. Moreover
+$\|T_j(A)-T_j(B)\|_{\op}\le j^2\|A-B\|_{\op}$. Indeed, the difference
+recurrence starts with $0,A-B$ and has forcing $2(A-B)T_l(B)$ at step $l$.
+Propagation by the second-kind Chebyshev polynomials at $A$, of norm
+at most the degree plus one, bounds the multiplier by
+$j+2\sum_{l=1}^{j-1}(j-l)=j^2$. The free central measure is the arcsine
+law, whose $T_j$ moments vanish for $j\ge1$. Summation against the cosine
+coefficients thus costs $O(k^{-1})$ up to $k/2$. For $j>k/2$ every $T_j$
+moment of either measure is at most one in absolute value, because
+$|T_j|\le1$ on $[-1,1]$ and both measures have mass one. So the remaining
+tail costs $O(\sum_{j>k/2}j^{-2})=O(k^{-1})$ as well. The normalization $k+\frac12$ on the half interval
+differs from $k$ by a factor $1+O(k^{-1})$, proving \eqref{eq:weakone}.
+Finally $\int_0^1 f/\sqrt D\,\dd x=I_U$ by $x=\cos v$.
+\end{proof}
+
+\begin{proposition}[Endpoint ratio]\label{prop:d}
+With $H_m^*=a(\log m+\gamma_{\E}+4\log2)+I_U+b(1+(-1)^m)$ one has, for $m\ge2$,
+\[
+ \dot d_m=\frac{H_m^*}{2\pi m^2}+O(m^{-3}\log m).
+\]
+\end{proposition}
+\begin{proof}
+The generating function gives $P_{2j}(0)^2=\omega_j$ in the notation of
+Lemma~\ref{lem:singular}, and $P_{2j+1}(0)=0$. Stirling's formula gives
+\[
+ P_m(0)^2=\frac{1+(-1)^m}{\pi m}+O(m^{-2}).
+\]
+Combine this with \eqref{eq:decomp} and Lemmas~\ref{lem:singular}
+and~\ref{lem:regular}. We find
+\[
+ (2m+1)\dot d_m=\frac{H_m^*}{\pi m}+O(m^{-2}\log m).
+\]
+The stated estimate follows by dividing by $2m+1$, since $H_m^*=O(\log m)$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:xu} and further results}\label{sec:xu}
+Put $\Phi(x)=\log(\arcsin x/x)$, with value zero at $x=0$. On $[0,\pi]$ its
+angular profile is
+\[
+ W_{\rm X}(\theta)=\Phi(\cos\theta)=\log\frac{\pi/2-\theta}{\cos\theta}.
+\]
+The quotient is $\tau/\sin\tau$ with $\tau=\pi/2-\theta$, positive on this
+interval and analytic through $\tau=0$. So $W_{\rm X}$ is analytic in a
+neighborhood of $[0,\pi]$ and symmetric about $\pi/2$.
+
+\subsection*{The first variation}
+In Section~\ref{sec:linear} take $U=W_{\rm X}|_{[0,\pi/2]}$, so
+$\Phi(x)=U(\arccos|x|)$, $a=2/\pi$ and $b=0$.
+Proposition~\ref{prop:d} at $m=n$ gives
+\[
+ \dot d_n(0)=\frac{1}{n^2}
+ \left(\frac{\log n}{\pi^2}+
+ \frac{\gamma_{\E}+4\log 2}{\pi^2}+\frac{I_U}{2\pi}\right)
+ +O\left(\frac{\log n}{n^3}\right).
+\]
+Here $f(x)=-((1-x^2)\Phi'(x))'-2/(\pi\sqrt{1-x^2})$ on $(0,1)$. Since
+$(1-x^2)\Phi'(x)=\sqrt{1-x^2}/\arcsin x-1/x+x$, differentiation gives
+\[
+ -\big((1-x^2)\Phi'(x)\big)'=\frac{x}{\sqrt{1-x^2}\,\arcsin x}
+   +\frac1{(\arcsin x)^2}-\frac1{x^2}-1 ,
+\]
+and therefore $f=J_*$. So $I_U=\int_0^1J_*(x)(1-x^2)^{-1/2}\,\dd x$ and
+the constant is $C_{\rm lin}$ of \eqref{eq:Clin}. The even extension of
+$J_*$ is the function of \cite[Eq.~(76)]{Xu}, which gives the agreement
+with \cite[Eq.~(79)]{Xu}.
+
+\subsection*{The nonlinear remainder}
+For $\lambda=0,1$ the measure $(1-x)^\lambda e^{q\Phi(x)}\,\dd x$ is of the
+form \eqref{eq:deformed}, with exponents $(\alpha,\delta)=(\lambda,0)$ and
+profile $W=W_{\rm X}$. Both pairs satisfy the hypotheses of
+Section~\ref{sec:setting}. Let $H^{(\lambda)}(q)$ be the corresponding
+multiplication matrix. By Lemma~\ref{lem:ratio},
+\[
+ \partial_q\log r_n=H^{(1)}_{nn}-H^{(0)}_{nn} .
+\]
+The limit $\wh_0$ in \eqref{dcontrol} depends only on the profile, so it is
+the same for both matrices and cancels. This gives
+$\partial_q\log r_n=O(n^{-2}\log n)$. The second bound in \eqref{dcontrol}
+gives $\partial_q^2\log r_n=O(n^{-3}\log^2 n)$. Since $0<r_n\le2$,
+\[
+ \ddot d_n=-2r_n\big[(\partial_q\log r_n)^2+\partial_q^2\log r_n\big]
+          =O(n^{-3}\log^2 n)
+\]
+uniformly for $|q|\le q_0$. By Taylor's formula,
+\[
+ d_n(q)=d_n(0)+q\,\dot d_n(0)+\int_0^q(q-v)\,\ddot d_n(v)\,\dd v .
+\]
+Here $d_n(0)=-1/(2n+1)$. The first variation above gives $\dot d_n(0)$ with
+error $O(n^{-3}\log n)$ for $n\ge2$, and the integral is
+$O(q^2n^{-3}\log^2 n)$. This proves \eqref{eq:xu}, with the error term in the
+form stated in the first remark after Theorem~\ref{thm:xu}. \qed
+
+\subsection*{The logarithm in \texorpdfstring{\eqref{rawone}}{the first-difference bound}}
+The factor $L(m)$ in \eqref{rawone} cannot be replaced by a constant. This
+is seen next to the diagonal of $H^{(1)}$ at $q=0$. For the pair of indices
+$(n-1,n)$ we have $m=n$ and $M=n+1$.
+
+\begin{proposition}\label{prop:log}
+As $n\to\infty$,
+\[
+ (\D H^{(1)}(0))_{n-1,n}=\frac{2}{\pi^2}\,\frac{\log n}{n^3}+O(n^{-3}).
+\]
+\end{proposition}
+\begin{proof}
+Let $\tilde a_n,\tilde b_n$ be the recurrence coefficients of the measure
+$(1-x)e^{q\Phi(x)}\,\dd x$. Its monic orthogonal polynomials are
+$\tilde Q_n=(Q_{n+1}-r_nQ_n)/(x-1)$, as in the proof of
+Lemma~\ref{lem:ratio}. Because $\Phi$ is even, $Q_{n+1}$ has no term of
+degree $n$. Hence $r_0=1$ and
+$\tilde Q_n=x^n+(1-r_n)x^{n-1}+\cdots$ for $n\ge1$. Comparing the
+coefficients of $x^k$ in the monic recurrence
+$x\tilde Q_k=\tilde Q_{k+1}+\tilde b_k\tilde Q_k+\tilde a_k^2\tilde Q_{k-1}$
+gives
+\[
+ \tilde b_k=r_{k+1}-r_k,\qquad k\ge0 .
+\]
+Differentiate in $q$ and sum over $0\le k<n$. The right side becomes
+$\partial_q r_n$. On the left, the last equation in \eqref{flowab} for this
+measure telescopes. So
+\[
+ \tilde a_nH^{(1)}_{n-1,n}=\partial_q r_n=-\tfrac12\,\partial_q d_n,
+ \qquad n\ge1 .
+\]
+At $q=0$ the measure is the Jacobi measure with exponents $(1,0)$, and
+$\tilde a_n=\sqrt{n(n+1)}/(2n+1)$ by \eqref{eq:jacobi}. With
+\eqref{eq:decomp}, where now $a=2/\pi$ and $b=0$, this gives
+\[
+ H^{(1)}_{n-1,n}(0)=-g_nZ_n,\qquad
+ g_n=\frac{1}{2n\sqrt{n(n+1)}},\qquad Z_n=n(aS_n+R_n).
+\]
+Lemmas~\ref{lem:singular} and~\ref{lem:regular} give
+$Z_n=2\pi^{-2}\log n+O(1)$. Since $S_n=\pi\cB_n/2$, \eqref{eq:stepB} gives
+$(n+1)S_{n+1}-nS_n=O(1/n)$. Lemma~\ref{lem:regular} gives
+$nR_n=I_U/\pi+O(1/n)$, so $(n+1)R_{n+1}-nR_n=O(1/n)$ as well. Thus
+$Z_{n+1}-Z_n=O(1/n)$. Moreover $g_n=O(n^{-2})$ and
+$g_{n+1}-g_n=-n^{-3}+O(n^{-4})$. Therefore
+\[
+ (\D H^{(1)}(0))_{n-1,n}
+ =-g_{n+1}(Z_{n+1}-Z_n)-(g_{n+1}-g_n)Z_n
+ =\frac{2}{\pi^2}\,\frac{\log n}{n^3}+O(n^{-3}). \qedhere
+\]
+\end{proof}
+So $mM^2(\D H^{(1)}(0))_{n-1,n}/L(m)$ tends to $2/\pi^2$, and the same
+quantity without the factor $L(m)$ is unbounded.
+
+\subsection*{The logarithm in \texorpdfstring{Theorem~\ref{thm:A}}{Theorem A}}
+The computation in the proof of Proposition~\ref{prop:log} also applies to
+the diagonal recurrence coefficients $\tilde b_n$ of the measure
+$(1-x)e^{q\Phi(x)}\,\dd x$. By
+$\tilde b_n=r_{n+1}-r_n$ and $\partial_qr_n(0)=-Z_n/(2n(2n+1))$,
+\[
+ \partial_q\tilde b_n(0)=\frac{Z_n}{2n(2n+1)}-\frac{Z_{n+1}}{2(n+1)(2n+3)}
+ =\frac1{\pi^2}\,\frac{\log n}{n^3}+O(n^{-3}),
+\]
+because $Z_{n+1}-Z_n=O(1/n)$ and
+$\frac1{2(n+1)(2n+3)}-\frac1{2n(2n+1)}=-\frac1{2n^3}+O(n^{-4})$. So a bound
+$O(|q|\,n^{-3})$ in Theorem~\ref{thm:A}, uniform for small $q$, is
+impossible: it would give $\partial_q\tilde b_n(0)=O(n^{-3})$. The logarithm
+is also needed at every fixed $q\ne0$.
+
+\begin{proposition}\label{prop:sharp}
+Let $\tilde a_n(q)$ and $\tilde b_n(q)$ be the recurrence coefficients of the
+measure $(1-x)e^{q\Phi(x)}\,\dd x$. For all real $q$ and all $n\ge1$,
+\[
+ \tilde a_n^2=\tfrac14(1-d_n^2),\qquad \tilde b_n=\tfrac12(d_n-d_{n+1}).
+\]
+Uniformly for $|q|\le q_0$ and $n\ge2$,
+\[
+ \tilde a_n(q)=\tilde a_n(0)+\frac{q}{4n^3}
+ \Big(\frac{\log n}{\pi^2}+C_{\rm lin}\Big)+O\big(|q|\,n^{-4}\log^2n\big).
+\]
+For every $q\ne0$,
+\[
+ \limsup_{n\to\infty}\frac{n^3\,|\tilde b_n(q)-\tilde b_n(0)|}{\log n}
+ \ge\frac{|q|}{\pi^2}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $h_n^{(\lambda)}$ be the squared norms of Lemma~\ref{lem:ratio}. Since
+$\Phi$ is even, the monic recurrence of the measure $e^{q\Phi(x)}\,\dd x$ is
+$xQ_n=Q_{n+1}+(h_n^{(0)}/h_{n-1}^{(0)})Q_{n-1}$. At $x=1$ it gives
+$h_n^{(0)}/h_{n-1}^{(0)}=r_{n-1}(1-r_n)$ for $n\ge1$, with $r_0=1$. By
+Lemma~\ref{lem:ratio},
+\[
+ \tilde a_n^2=\frac{h_n^{(1)}}{h_{n-1}^{(1)}}
+ =\frac{r_n}{r_{n-1}}\,\frac{h_n^{(0)}}{h_{n-1}^{(0)}}=r_n(1-r_n)
+ =\tfrac14(1-d_n^2).
+\]
+The second identity is $\tilde b_n=r_{n+1}-r_n$ from the proof of
+Proposition~\ref{prop:log}.
+
+Put $E_n=d_n(q)-d_n(0)$. By the first remark after Theorem~\ref{thm:xu},
+\[
+ E_n=\frac{q}{n^2}\Big(\frac{\log n}{\pi^2}+C_{\rm lin}\Big)
+ +O\big(|q|\,n^{-3}\log^2n\big)
+\]
+uniformly for $|q|\le q_0$ and $n\ge2$. Since $d_n(0)=-1/(2n+1)$, the first
+identity gives
+\[
+ \tilde a_n(q)^2-\tilde a_n(0)^2=\frac{E_n}{2(2n+1)}-\frac{E_n^2}{4}
+ =\frac{q}{4n^3}\Big(\frac{\log n}{\pi^2}+C_{\rm lin}\Big)
+ +O\big(|q|\,n^{-4}\log^2n\big).
+\]
+Both $\tilde a_n(q)$ and $\tilde a_n(0)$ are positive and equal to
+$1/2+O(n^{-2})$, because $d_n(q)=O(1/n)$. Division by their sum gives the
+formula for $\tilde a_n(q)$.
+
+Now fix $q\ne0$ and put $B_n=\tilde b_n(q)-\tilde b_n(0)=(E_n-E_{n+1})/2$.
+Since $E_n\to0$,
+\[
+ \sum_{k\ge n}B_k=\frac{E_n}2=\frac{q}{2\pi^2}\,\frac{\log n}{n^2}+O(n^{-2}).
+\]
+Suppose that the upper limit in the statement is smaller than $|q|/\pi^2$.
+Then there are $\varepsilon>0$ and $n_0$ with
+$|B_k|\le(|q|/\pi^2-\varepsilon)k^{-3}\log k$ for $k\ge n_0$. Since
+$\sum_{k\ge n}k^{-3}\log k=\frac{\log n}{2n^2}+O(n^{-2})$, this gives
+$|\sum_{k\ge n}B_k|\le(|q|/\pi^2-\varepsilon)\frac{\log n}{2n^2}+O(n^{-2})$,
+which contradicts the last display.
+\end{proof}
+The measure $(1-x)e^{q\Phi(x)}\,\dd x$ has exponents $(1,0)$, and
+$\tilde a_n$, $\tilde b_n$ are its coefficients $a_n$, $b_n$ in
+Theorem~\ref{thm:A}. So the order $n^{-3}\log n$ in that theorem is attained
+by $a_n$ for every $q\ne0$, and $b_n(q)-b_n(0)$ is not $o(n^{-3}\log n)$.
+
+\subsection*{General even factors}
+The proof of Theorem~\ref{thm:xu} used two properties of the function
+$W_{\rm X}$: it is real analytic in a neighborhood of $[0,\pi]$, and it is
+symmetric about $\pi/2$. Its specific form entered only through the values
+of $a$ and $I_U$ in the explicit terms. Let $W$ be any function with these
+two properties, and let $\Phi(x)=W(\arccos x)$. In Section~\ref{sec:linear} take
+$U=W|_{[0,\pi/2]}$, so $\Phi(x)=U(\arccos|x|)$. Then $a=-W'(0)$, and
+$b=W'(\pi/2)=0$ by the symmetry. Proposition~\ref{prop:d} gives
+\[
+ \dot d_n(0)=\frac{1}{2\pi n^2}\big(a(\log n+\gamma_{\E}+4\log2)+I_U\big)
+ +O\left(\frac{\log n}{n^3}\right),
+\]
+and the estimate of the nonlinear remainder holds with the profile $W$ in
+place of $W_{\rm X}$. This proves the formula in the remark after
+Theorem~\ref{thm:A}.
+
+\section{Numerical checks}\label{sec:num}
+The intermediate bounds were tested for the two measures
+$(1-x)^\lambda((\arcsin x)/x)^q\,\dd x$, $\lambda=0,1$. The recurrence
+coefficients were computed in the angle with a composite 16-point
+Gauss--Legendre rule and the Stieltjes procedure in 80-bit extended
+precision. Derivatives in $q$ are exact for the discretized measure: each
+step of the recurrence is differentiated. No finite difference enters
+Table~\ref{tab:num}. The script computes one central difference, only to
+cross-check the differentiated recurrence.
+The script \texttt{endpoint\_tests.py}, distributed with this paper,
+regenerates Table~\ref{tab:num} and the constants quoted below. Each
+quantity in the table should stay bounded. Where two entries are
+separated by a semicolon, the first is for $\lambda=0$ and the second for
+$\lambda=1$. The two rows for Lemma~\ref{lem:ratio} are at the level of
+rounding error. Their values depend on the platform, and the table gives
+bounds for them.
+
+\par\smallskip\noindent\begin{minipage}{\textwidth}\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Statement & Quantity & Range & Observed \\
+\midrule
+Szeg\H{o} bound for \eqref{kernel} & $\sup_n\max_\theta p_n^2\times$density in $\theta$ & $n<400$ & $0.64$; $0.68$ \\
+Lemma~\ref{freeze}, \eqref{decay} & $\sup d^2|H_{ij}|$, $q=0,\pm1$ & $i,j<400$ & $0.84$ to $0.87$; $0.81$ \\
+\eqref{rawone}, Lemma~\ref{roughlem} & $\sup|(\D H)_{ij}|\,mM^2/L(m)$, $q=0,\pm1$ & $i,j<400$ & $0.13$; $0.18$ \\
+\eqref{dcontrol}, value & $(H_{nn}-\wh_0)\,n^2/L(n)$, $q=0,1$ & $50\le n\le1600$ & $0.042$ to $0.046$; $-0.053$ to $-0.050$ \\
+\eqref{dcontrol}, derivative & $\dot H_{nn}\,n^3/L(n)^2$, $q=0,1$ & $50\le n\le1600$ & $-0.014$ to $-0.009$; $0.017$ to $0.019$ \\
+Lemma~\ref{lem:ratio} & relative error of $h_n^{(1)}=r_nh_n^{(0)}$, $q=1$ & $n\le1600$ & $<10^{-14}$ \\
+Lemma~\ref{lem:ratio} & $n^2|\partial_q\log r_n-(H^{(1)}_{nn}-H^{(0)}_{nn})|$, $q=1$ & $10\le n\le1600$ & $<10^{-10}$ \\
+Lemma~\ref{lem:xuid} & identity for the even part, symbolic & $0\le m\le8$ & exact \\
+Lemma~\ref{lem:singular} & $(\cB_m-2M_m/(\pi^2m))\,m^2/\log m$ & $10^2\le m\le10^5$ & $-0.15$ to $-0.12$ \\
+Lemma~\ref{lem:regular} & $(mR_m-I_U/\pi)\,m$ & $20\le m\le1280$ & $0.248$ to $0.257$ \\
+Proposition~\ref{prop:d} & $(2\pi n^2\dot d_n-H_n^*)\,n/\log n$ & $50\le n\le1600$ & $-0.68$ to $-0.66$ \\
+Remainder in \eqref{eq:xu} & $\mathcal N_n(q)\,n^3/(q^2\log^2n)$, $q=1,\tfrac12,-1$ & $50\le n\le1600$ & $-0.0221$ to $-0.0215$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\small\refstepcounter{table}\label{tab:num}\textsc{Table \thetable.} Numerical tests. Here
+$\mathcal N_n(q)=d_n(q)-d_n(0)-q\dot d_n(0)$.}
+\end{minipage}\par\smallskip
+
+For this profile $\wh_0=\log\pi-1=0.144729885849\ldots$ and $I_U=-1.61574391537\ldots$, which
+gives the value in \eqref{eq:Clin}. At $q=1$ and $n=2000$ the difference
+between $n^2(d_n+\frac1{2n+1})$ and $\pi^{-2}\log n+C_{\rm lin}$ is
+$-1.0\times10^{-3}$. The last two rows of the table account for it: they
+predict $-0.4\times10^{-3}$ from the first variation and
+$-0.6\times10^{-3}$ from the nonlinear remainder.
+
+In the third row the supremum for $\lambda=1$ is attained next to the
+diagonal at the largest indices and rises slowly with the size of the
+matrix: at $q=0$ it is $0.176$, $0.180$, $0.182$ for $i,j<100$, $200$, $400$.
+These are the entries of Proposition~\ref{prop:log} at $n=99$, $199$, $399$.
+After the same scaling the entries at $n=999$ and $n=1999$ are $0.185$ and
+$0.186$. By Proposition~\ref{prop:log} the limit is $2/\pi^2=0.2026\ldots$,
+and the difference from it is $O(1/\log n)$. For the diagonal coefficients of
+the same measure, $n^3\partial_q\tilde b_n(0)-\pi^{-2}\log n$ is $0.027$,
+$0.029$, $0.030$ at $n=400$, $800$, $1600$. At $q=1$ the two identities of
+Proposition~\ref{prop:sharp} hold to rounding error. The quantity
+$n^3(\tilde a_n(1)-\tilde a_n(0))-\log n/(4\pi^2)$ is $0.0192$, $0.0197$,
+$0.0201$ at these $n$; by the proposition its limit is
+$C_{\rm lin}/4=0.0206$. The quantity
+$n^3(\tilde b_n(1)-\tilde b_n(0))-\pi^{-2}\log n$ is $0.0245$, $0.0274$,
+$0.0292$.
+
+Theorem~\ref{thm:A} and the remark after it were also tested on other
+weights of the class. For the exponents $(-1/2,-1/2)$, $(1/2,-1/2)$,
+$(0,0)$, $(1,0)$, $(3/2,1/2)$, the functions $W(\theta)=\sin\theta$ and
+$W(\theta)=e^{\theta/2}-\theta^2/3$, and $q=\pm1$, the quantities
+$|a_n(q)-a_n(0)|\,n^3/L(n)$ and $|b_n(q)-b_n(0)|\,n^3/L(n)$ are at most $0.28$
+for $50\le n\le800$. For exponents $(0,0)$ and $W(\theta)=\sin\theta$ the
+difference $(a_n(1)-a_n(0))\,n^3$ is $0.201$, $0.227$, $0.254$, $0.281$ at
+$n=100$, $200$, $400$, $800$, which is consistent with logarithmic growth
+over these degrees. For
+exponents $(-1/2,-1/2)$ it stays near $0.08$, so no logarithm is visible
+there. For the even weight with $W(\theta)=\sin\theta$, where $a=-1$ and
+$I_U=2$, the error of the formula in the remark after Theorem~\ref{thm:A},
+multiplied by $n^3/\log^2n$, lies between $-0.12$ and $0.01$ for $q=1$, $-1$,
+$1/2$ and $50\le n\le2000$.
+
+\begin{remark}
+The last row suggests that the error term in Theorem~\ref{thm:xu} cannot be
+improved. The scaled remainder is nearly the same for the three values of
+$q$, and a fit of $\mathcal N_n(q)n^3/q^2$ to
+$A\log^2n+B\log n+C$ gives $A$ between $-0.0201$ and $-0.0200$. We do not prove it.
+\end{remark}
+
+\subsection*{Declaration of AI use}
+This paper was produced with AI systems under the author's direction.
+OpenAI Codex and other AI assistants developed the argument of an earlier
+draft, from which Sections~\ref{sec:initial} to~\ref{sec:xu} are taken.
+Anthropic's Claude checked that argument line by line, carried out the
+numerical tests of Section~\ref{sec:num}, wrote the proofs of
+Lemmas~\ref{lem:xuid} and~\ref{lem:singular}, and prepared this text. The
+author has not yet verified every step himself. The paper has not been peer
+reviewed.
+
+\begin{thebibliography}{10}
+\bibitem{ACL} A.~Arenas, \'O.~Ciaurri and E.~Labarga,
+\href{https://arxiv.org/abs/1806.00056}{Discrete harmonic analysis associated with Jacobi expansions I: the heat semigroup},
+\emph{J. Math. Anal. Appl.} \textbf{490} (2020), 123996,
+\href{https://doi.org/10.1016/j.jmaa.2020.123996}{doi:10.1016/j.jmaa.2020.123996}.
+\bibitem{CS} M.~J. Cantero and B.~Simon,
+\href{https://arxiv.org/abs/math/0610989}{Poisson brackets of orthogonal polynomials},
+\emph{J. Approx. Theory} \textbf{158} (2009), 3--48,
+\href{https://doi.org/10.1016/j.jat.2007.07.001}{doi:10.1016/j.jat.2007.07.001}.
+\bibitem{Ch} G.~Chenevier,
+\href{https://arxiv.org/abs/1802.05066}{An automorphic generalization of the Hermite--Minkowski theorem},
+\emph{Duke Math. J.} \textbf{169} (2020), 1039--1075,
+\href{https://doi.org/10.1215/00127094-2019-0049}{doi:10.1215/00127094-2019-0049}.
+\bibitem{CD} T.~O. Conway and P.~Deift,
+\href{https://arxiv.org/abs/1711.01590}{Asymptotics of polynomials orthogonal with respect to a logarithmic weight},
+\emph{SIGMA} \textbf{14} (2018), 056,
+\href{https://doi.org/10.3842/SIGMA.2018.056}{doi:10.3842/SIGMA.2018.056}.
+\bibitem{DIK} P.~Deift, A.~Its and I.~Krasovsky,
+\href{https://arxiv.org/abs/0905.0443}{Asymptotics of Toeplitz, Hankel, and Toeplitz+Hankel determinants with Fisher--Hartwig singularities},
+\emph{Ann. of Math. (2)} \textbf{174} (2011), 1243--1299,
+\href{https://doi.org/10.4007/annals.2011.174.2.12}{doi:10.4007/annals.2011.174.2.12}.
+\bibitem{DP} P.~Deift and M.~Piorkowski,
+\href{https://arxiv.org/abs/2307.09277}{Recurrence coefficients for orthogonal polynomials with a logarithmic weight function},
+\emph{SIGMA} \textbf{20} (2024), 004,
+\href{https://doi.org/10.3842/SIGMA.2024.004}{doi:10.3842/SIGMA.2024.004}.
+\bibitem{EMN} T.~Erd\'elyi, A.~P. Magnus and P.~Nevai,
+\href{https://perso.uclouvain.be/alphonse.magnus/ErdMagNev94.pdf}{Generalized Jacobi weights, Christoffel functions, and Jacobi polynomials},
+\emph{SIAM J. Math. Anal.} \textbf{25} (1994), 602--614,
+\href{https://doi.org/10.1137/S0036141092236863}{doi:10.1137/S0036141092236863}.
+\bibitem{GK} K.~Gr\"ochenig and A.~Klotz,
+\href{https://arxiv.org/abs/1211.2974}{Norm-controlled inversion in smooth Banach algebras, II},
+\emph{Math. Nachr.} \textbf{287} (2014), 917--937,
+\href{https://doi.org/10.1002/mana.201200312}{doi:10.1002/mana.201200312}.
+\bibitem{KMVV} A.~B.~J. Kuijlaars, K.~T.-R. McLaughlin, W.~Van Assche and M.~Vanlessen,
+\href{https://arxiv.org/abs/math/0111252}{The Riemann--Hilbert approach to strong asymptotics for orthogonal polynomials on $[-1,1]$},
+\emph{Adv. Math.} \textbf{188} (2004), 337--398,
+\href{https://doi.org/10.1016/j.aim.2003.08.015}{doi:10.1016/j.aim.2003.08.015}.
+\bibitem{MFMS} A.~Mart\'inez-Finkelshtein, K.~T.-R. McLaughlin and E.~B. Saff,
+\href{https://arxiv.org/abs/math/0605715}{Asymptotics of orthogonal polynomials with respect to an analytic weight with algebraic singularities on the circle},
+\emph{Int. Math. Res. Not.} \textbf{2006}, Art.~ID 91426,
+\href{https://doi.org/10.1155/IMRN/2006/91426}{doi:10.1155/IMRN/2006/91426}.
+\bibitem{MM} K.~T.-R. McLaughlin and P.~D. Miller,
+\href{https://arxiv.org/abs/math/0406484}{The $\bar\partial$ steepest descent method and the asymptotic behavior of polynomials orthogonal on the unit circle with fixed and exponentially varying nonanalytic weights},
+\emph{Int. Math. Res. Pap.} \textbf{2006}, Art.~ID 48673,
+\href{https://doi.org/10.1155/IMRP/2006/48673}{doi:10.1155/IMRP/2006/48673}.
+\bibitem{DLMF}
+F.~W.~J. Olver et al., eds., \emph{NIST Digital Library of Mathematical Functions}.
+Sections \DLMF{14.10}{14.10}, \DLMF{18.2}{18.2}, \DLMF{18.3}{18.3}, \DLMF{18.5}{18.5},
+\DLMF{18.8}{18.8}, \DLMF{18.9}{18.9}, \DLMF{19.5}{19.5}, \DLMF{19.12}{19.12} and Equation
+\DLMF{18.12.E11}{(18.12.11)}.
+\bibitem{OR} D.~C. Ong and C.~Remling,
+\href{https://arxiv.org/abs/1801.03053}{Generalized Toda flows},
+\emph{Trans. Amer. Math. Soc.} \textbf{371} (2019), 5069--5081,
+\href{https://doi.org/10.1090/tran/7695}{doi:10.1090/tran/7695}.
+\bibitem{Szego} G.~Szeg\H{o}, \emph{Orthogonal Polynomials}, fourth ed.,
+Amer. Math. Soc. Colloq. Publ. \textbf{23}, 1975.
+\bibitem{Trogdon} T.~Trogdon,
+\href{https://doi.org/10.3842/SIGMA.2026.006}{On the asymptotics of orthogonal polynomials on multiple intervals with non-analytic weights},
+\emph{SIGMA} \textbf{22} (2026), 006, 42~pp.
+\bibitem{Xu} S.~Xu,
+\href{https://arxiv.org/abs/2609.10328}{Positivity and asymptotics for Chenevier's orthogonal polynomials},
+arXiv:2609.10328v1 (2026).
+\bibitem{Yat} M.~L. Yattselev,
+\href{https://arxiv.org/abs/2202.10374}{On smooth perturbations of Chebysh\"ev polynomials and $\bar\partial$-Riemann--Hilbert method},
+\emph{Canad. Math. Bull.} \textbf{66} (2023), 142--155,
+\href{https://doi.org/10.4153/S0008439522000145}{doi:10.4153/S0008439522000145}.
+\end{thebibliography}
+
+\end{document}
