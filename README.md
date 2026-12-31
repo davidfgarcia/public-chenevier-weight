@@ -49,6 +49,10 @@ pdflatex chenevier-weight
 
 The bibliography is inside the TeX file, so no BibTeX run is needed.
 
+## How to cite
+
+D. Figueiras-Garcia, *Coefficient asymptotics for Chenevier's weight and related Jacobi-type weights*, preprint, 2026. https://doi.org/10.5281/zenodo.25826928
+
 ## Licence
 
 - The paper, in `paper/`, is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
