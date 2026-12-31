@@ -48,3 +48,8 @@ pdflatex chenevier-weight
 ```
 
 The bibliography is inside the TeX file, so no BibTeX run is needed.
+
+## Licence
+
+- The paper, in `paper/`, is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+- The script and its output, in `numerics/`, are under the MIT licence. See `numerics/LICENSE`.
