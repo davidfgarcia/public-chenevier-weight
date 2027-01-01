@@ -1,6 +1,6 @@
 # Coefficient asymptotics for Chenevier's weight and related Jacobi-type weights
 
-David Figueiras-Garcia. Preprint of 30 December 2026. Not peer reviewed.
+David Figueiras-Garcia. Preprint of 30 December 2026.
 
 ## The paper
 
@@ -48,6 +48,10 @@ pdflatex chenevier-weight
 ```
 
 The bibliography is inside the TeX file, so no BibTeX run is needed.
+
+## How to cite
+
+D. Figueiras-Garcia, *Coefficient asymptotics for Chenevier's weight and related Jacobi-type weights*, preprint, 2026. https://doi.org/10.5281/zenodo.25826928
 
 ## Licence
 
