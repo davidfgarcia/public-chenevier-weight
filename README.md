@@ -16,6 +16,8 @@ The proof rests on a bound that holds for every Jacobi weight with exponents at 
 
 How the paper was produced, including the use of AI systems, is stated in the declaration at its end.
 
+Lean 4 formalizations of Theorem 1, Theorem A, Lemmas 2 and 3, Propositions 8 and 10 and the expansion for general even factors are in [lean-chenevier-weight](https://github.com/davidfgarcia/lean-chenevier-weight).
+
 ## Files
 
 | Path | What it is |
