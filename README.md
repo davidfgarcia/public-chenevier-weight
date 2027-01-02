@@ -53,7 +53,7 @@ The bibliography is inside the TeX file, so no BibTeX run is needed.
 
 ## How to cite
 
-D. Figueiras-Garcia, *Coefficient asymptotics for Chenevier's weight and related Jacobi-type weights*, preprint, 2026. https://doi.org/10.5281/zenodo.25826928
+D. Figueiras-Garcia, *Coefficient asymptotics for Chenevier's weight and related Jacobi-type weights*, preprint, Zenodo, 2027. https://doi.org/10.5281/zenodo.25826928
 
 ## Licence
 
